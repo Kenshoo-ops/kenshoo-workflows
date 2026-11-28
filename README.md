@@ -6,7 +6,7 @@
 
 It is the first link of the [kenshoo](https://github.com/Kenshoo-ops/kenshoo) supply chain, and it works for any repository.
 
-> **Status:** `v0.1.1`, early stage. The workflow is tested end to end on a sample repository. Inputs and behavior may still change before `v1.0.0`.
+> **Status:** `v0.1.4`, early stage. The workflow is tested end to end on a sample repository. Inputs and behavior may still change before `v1.0.0`.
 
 ## What `secure-build` does
 
@@ -85,6 +85,8 @@ jobs:
 ### Image tags
 
 The workflow tags each image with `sha-<short commit>`, the branch name (with `/` replaced by `-`), and the version number when the build runs from a version tag.
+
+The same version is passed to the build as the build argument `VERSION`, so a Dockerfile can report it (`ARG VERSION`): `0.1.0` for the tag `v0.1.0`, the branch name for a branch build. A Dockerfile without that argument just ignores it.
 
 ### Pin a released version
 

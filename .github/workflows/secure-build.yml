@@ -79,6 +79,9 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          # Lets a Dockerfile report its own version (ARG VERSION): 0.1.0 on a version tag, the branch name otherwise.
+          build-args: |
+            VERSION=${{ steps.meta.outputs.version }}
 
       # Scan the exact image that was pushed, by digest, not by a movable tag.
       # If this step fails, the later steps (SBOM, signing) never run, so the

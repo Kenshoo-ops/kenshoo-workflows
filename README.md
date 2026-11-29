@@ -42,7 +42,7 @@ jobs:
       packages: write
       id-token: write
       attestations: write
-    uses: Kenshoo-ops/kenshoo-workflows/.github/workflows/secure-build.yml@v0.1.1
+    uses: Kenshoo-ops/kenshoo-workflows/.github/workflows/secure-build.yml@v0.1.4
     with:
       image: ghcr.io/<owner>/<image-name>
 ```
@@ -73,7 +73,7 @@ Use the digest, not a tag, when you refer to the image later:
 ```yaml
 jobs:
   build:
-    uses: Kenshoo-ops/kenshoo-workflows/.github/workflows/secure-build.yml@v0.1.1
+    uses: Kenshoo-ops/kenshoo-workflows/.github/workflows/secure-build.yml@v0.1.4
     # ...
   deploy:
     needs: build
@@ -90,7 +90,7 @@ The same version is passed to the build as the build argument `VERSION`, so a Do
 
 ### Pin a released version
 
-Always call a release tag such as `@v0.1.1`, not `@main`. A tag keeps your pipeline stable until you choose to update. Dependabot can propose updates if you enable the `github-actions` ecosystem in your repository.
+Always call a release tag such as `@v0.1.4`, not `@main`. A tag keeps your pipeline stable until you choose to update. Dependabot can propose updates if you enable the `github-actions` ecosystem in your repository.
 
 ## Verifying an image
 
@@ -104,7 +104,7 @@ docker buildx imagetools inspect ghcr.io/<owner>/<image-name>:<tag> | grep Diges
 
 ```bash
 cosign verify ghcr.io/<owner>/<image-name>@sha256:<digest> \
-  --certificate-identity 'https://github.com/Kenshoo-ops/kenshoo-workflows/.github/workflows/secure-build.yml@refs/tags/v0.1.1' \
+  --certificate-identity 'https://github.com/Kenshoo-ops/kenshoo-workflows/.github/workflows/secure-build.yml@refs/tags/v0.1.4' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
@@ -170,7 +170,7 @@ A successful result names the repository and workflow that built the image and t
 - [x] Keyless signing and signed SBOM attestation
 - [x] Build provenance attestation
 - [x] Tested end to end on a sample repository
-- [ ] Pin third-party actions by commit SHA
+- [x] Pin third-party actions by commit SHA
 - [ ] Separate workflows for pull requests (build and scan only, no signing)
 - [ ] Dependency review and secret scanning workflows
 - [ ] Release automation

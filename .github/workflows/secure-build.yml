@@ -33,10 +33,11 @@ permissions:
 
 jobs:
   build:
+    name: build
     runs-on: ${{ inputs.runner }}
     permissions:
       contents: read
-      packages: write
+      packages: write       # lets the job push the image to GHCR
       id-token: write       # lets the job request a short-lived identity token for keyless signing
       attestations: write   # lets the job store build provenance attestations
     outputs:

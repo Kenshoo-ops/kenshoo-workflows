@@ -8,8 +8,14 @@ on:
 permissions:
   contents: read
 
+# A newer run on the same ref makes an older, still-running one pointless.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   actionlint:
+    name: actionlint
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -20,6 +26,7 @@ jobs:
           "$(go env GOPATH)/bin/actionlint"
 
   zizmor:
+    name: zizmor
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
